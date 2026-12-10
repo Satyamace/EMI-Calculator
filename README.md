@@ -2,7 +2,7 @@
 
 A responsive loan EMI calculator built with React, Vite and Tailwind CSS. Move the sliders to see your monthly payment, total interest and the principal vs interest split.
 
-**Live demo:** add your link here
+**Live demo:** emi-calculator-alpha-umber.vercel.app
 
 ## Features
 
