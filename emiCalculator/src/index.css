@@ -1,0 +1,6 @@
+@import "tailwindcss"; 
+@property --share {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
