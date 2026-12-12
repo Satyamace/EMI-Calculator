@@ -60,20 +60,20 @@ export default function App() {
         </section>
 
         <section className="min-w-0 rounded-2xl bg-white p-5 shadow-lg">
-          <p className="break-words text-2xl font-bold">EMI: {money(emi)}</p>
+          <p className="wrap-break text-2xl font-bold">EMI: {money(emi)}</p>
 
           <div className="my-4">
             <Donut share={share} total={total} empty={total === 0} />
           </div>
 
           <div className="space-y-2 font-semibold">
-            <p className="flex items-start gap-2 break-words text-teal-700">
+            <p className="flex items-start gap-2 wrap-break text-teal-700">
               <span className="mt-1.5 size-3 shrink-0 rounded-full bg-teal-600" />
               <span>
                 Loan amount: {money(principal)} ({share.toFixed(0)}%)
               </span>
             </p>
-            <p className="flex items-start gap-2 break-words text-orange-600">
+            <p className="flex items-start gap-2 wrap-break text-orange-600">
               <span className="mt-1.5 size-3 shrink-0 rounded-full bg-orange-400" />
               <span>
                 Interest: {money(total - principal)} (
