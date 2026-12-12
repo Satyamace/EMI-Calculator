@@ -1,58 +1,85 @@
 import { useState } from "react";
 import { calculate, money } from "./emi";
 import Slider from "./Slider";
-import { Donut, SplitBar } from "./Charts";
+import { Donut } from "./Charts";
+
+const num = (v) => Math.max(0, Number(v) || 0); // text to number, never negative
 
 export default function App() {
-  const [amount, setAmount] = useState(1000000);
-  const [rate, setRate] = useState(9);
-  const [tenure, setTenure] = useState(120);
-  const { emi, total } = calculate(amount, rate, tenure);
-  const share = (amount / total) * 100;
+  const [amount, setAmount] = useState("");
+  const [rate, setRate] = useState("");
+  const [tenure, setTenure] = useState("");
+
+  const principal = num(amount);
+  const { emi, total } = calculate(principal, num(rate), num(tenure));
+  const share = total ? (principal / total) * 100 : 0;
+
+  function clearAll() {
+    setAmount("");
+    setRate("");
+    setTenure("");
+  }
+
   return (
     <main className="min-h-screen bg-slate-100 p-4">
       <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2">
         <h1 className="text-3xl font-bold md:col-span-2">EMI Calculator</h1>
-        <section className="space-y-6 rounded-2xl bg-white p-5 shadow-lg">
+
+        <section className="min-w-0 space-y-6 rounded-2xl bg-white p-5 shadow-lg">
           <Slider
-            label="Loan amount"
-            text={money(amount)}
+            label="Loan amount (₹)"
+            placeholder="e.g. 1000000"
             value={amount}
             onChange={setAmount}
-            min={10000}
             max={10000000}
             step={10000}
           />
-
           <Slider
-            label="Interest rate"
-            text={`${rate}%`}
+            label="Interest rate (%)"
+            placeholder="e.g. 9"
             value={rate}
             onChange={setRate}
-            min={0}
             max={24}
             step={0.01}
           />
           <Slider
             label="Tenure (months)"
-            text={`${tenure} months`}
+            placeholder="e.g. 120"
             value={tenure}
             onChange={setTenure}
-            min={12}
             max={360}
             step={1}
           />
+
+          <button
+            onClick={clearAll}
+            className="w-full rounded-xl bg-slate-800 p-3 font-semibold text-white hover:bg-slate-700"
+          >
+            Clear
+          </button>
         </section>
-        <section className="rounded-2xl bg-white p-5 shadow-lg">
-          <p className="text-2xl font-bold">EMI: {money(emi)}</p>
-          <div className="mt-4 flex items-center gap-6">
-            <Donut share={share} />
-            <SplitBar share={share} />
+
+        <section className="min-w-0 rounded-2xl bg-white p-5 shadow-lg">
+          <p className="break-words text-2xl font-bold">EMI: {money(emi)}</p>
+
+          <div className="my-4">
+            <Donut share={share} total={total} empty={total === 0} />
           </div>
-          <div className="mt-4 space-y-1 font-semibold">
-            <p className="text-teal-700">Principal: {money(amount)}</p>
-            <p className="text-orange-600">Interest: {money(total - amount)}</p>
-            <p>Total: {money(total)}</p>
+
+          <div className="space-y-2 font-semibold">
+            <p className="flex items-start gap-2 break-words text-teal-700">
+              <span className="mt-1.5 size-3 shrink-0 rounded-full bg-teal-600" />
+              <span>
+                Loan amount: {money(principal)} ({share.toFixed(0)}%)
+              </span>
+            </p>
+            <p className="flex items-start gap-2 break-words text-orange-600">
+              <span className="mt-1.5 size-3 shrink-0 rounded-full bg-orange-400" />
+              <span>
+                Interest: {money(total - principal)} (
+                {total ? (100 - share).toFixed(0) : 0}%)
+              </span>
+            </p>
           </div>
         </section>
       </div>

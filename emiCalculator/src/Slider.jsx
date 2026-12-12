@@ -1,36 +1,32 @@
-import { useState } from "react";
-
-export default function Slider({ label, value, onChange, min, max, step }) {
-  const [typed, setTyped] = useState(null); // what the user is typing
-
-  function handleType(e) {
-    setTyped(e.target.value);
-    const number = Number(e.target.value);
-    if (number >= min && number <= max) onChange(number);
-  }
-
+export default function Slider({
+  label,
+  placeholder,
+  value,
+  onChange,
+  max,
+  step,
+}) {
+  const top = Math.max(max, Number(value) || 0); 
   return (
     <div>
-      <label className="flex items-center justify-between gap-2 font-semibold">
+      <label className="flex flex-wrap items-center justify-between gap-2 font-semibold">
         {label}
         <input
           type="number"
-          min={min}
-          max={max}
-          value={typed ?? value}
-          onChange={handleType}
-          onBlur={() => setTyped(null)}
-          className="w-32 rounded-lg border border-slate-300 p-2 text-right"
+          placeholder={placeholder}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className="w-40 min-w-0 rounded-lg border border-slate-300 p-2 text-right sm:w-48"
         />
       </label>
       <input
         type="range"
         aria-label={label}
-        min={min}
-        max={max}
+        min={0}
+        max={top}
         step={step}
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
+        value={Number(value) || 0}
+        onChange={(e) => onChange(e.target.value)}
         className="mt-2 w-full accent-indigo-600"
       />
     </div>
